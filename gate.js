@@ -53,7 +53,7 @@ var FIREBASE_CONFIG = {
         map[p] = URL.createObjectURL(new Blob([b64bytes(o.files[p])], { type: TYPES[ext] || 'application/octet-stream' }));
       });
       // 遊戲靠網址參數 hd=auto&ns=1 開新版功能：先把這一頁的網址換成帶參數（不重新載入）
-      history.replaceState(null, '', location.pathname + '?hd=auto&ns=1&demo=1');   // demo=1：一進來就問要不要用示範班級（12-03 母線）
+      history.replaceState(null, '', location.pathname + '?hd=auto&ns=1&demo=1&preview=1');   // demo=1：一進來就問要不要用示範班級；preview=1：老師預覽，所有島開放、迷霧全散（12-03 母線）
       var html = o.html, i = html.indexOf('<head>');
       if (i < 0) throw new Error('內容格式不對（找不到 head）');
       html = html.slice(0, i + 6) + shim(map) + html.slice(i + 6);
